@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	
+	<title> Mi primera página Web</title>
+	
+	<link rel="stylesheet" href="estilos.css" type="text/css" />
+	
+	<script language="JavaScript">
+	
+		function validar() {
+			let numero, letra, letras, formato;
+			letras = 'TRWAGMYFPDXBNJZSQVHLCKET';
+			formato = /^\d{8}[a-zA-Z]$/;
+			const campoDni = document.forms["formulario"]["dni"];
+			const dni = campoDni.value.trim().toUpperCase();
+			if(formato.test(dni)){
+				numero = dni.substr(0, dni.length-1);
+				letra = dni.substr(dni.length-1, 1);
+				numero = numero % 23;
+				letras=letras.substring(numero, numero+1);
+				if (letras!=letra) {
+					alert("Letra errónea");
+					return false;
+				}
+				else
+					return true;
+			}
+			else{
+				alert("Formato erróneo");
+				return false;
+			}
+			}
+	
+	
+	
+	</script>
+	
+</head>
+
+<body>
+
+	<header>
+		<table>
+			<tr>
+				<td><img src="logo.png"></td>
+				<td><h1>Gestión hospitalaria</h1></td>
+			</tr>
+		</table>
+	</header>
+
+	<nav>
+		<a href="index.html">Inicio</a>
+		<a href="alta.html">Alta</a>
+		<a href="baja.html">Baja</a>
+		<a href="consulta.html">Consulta</a>
+	</nav>
+
+	<h1> Alta</h1>
+	
+	<form name="formulario" method="post">
+		<table>
+		
+			<tr>
+			
+				<td>
+					<p> Nombre: </p>
+					
+				</td>
+				
+				<td>
+				
+					<input type="text">
+				
+				</td>
+				
+				
+			
+				
+			
+			</tr>
+			
+			<tr>
+			
+				<td>
+					<p> Apellidos: </p>
+					
+				</td>
+				
+				<td>
+				
+					<input type="text">
+				
+				</td>
+				
+			</tr>
+			
+			
+			<tr>
+			
+				<td>
+					<p> DNI: </p>
+					
+				</td>
+				
+				<td>
+				
+					<input type="text" name="dni">
+				
+				</td>
+				
+			</tr>
+			
+			<tr>
+			
+				<td>
+					
+					<input type="Submit" value="Submit" onClick="validar()">
+					
+					
+				</td>
+				
+			</tr>
+			
+			
+		
+		</table>
+		
+	</form>
+		
+		
+ 	
+	<footer> Adrià Gili Riera Enviar un correo a <a href=https://www.upm.es/webmail_alumnos/?_task=mail&_action=compose&_to=adria.griera@alumnos.upm.es>adria.griera@alumnos.upm.es </a> </footer>
+	
+</body>
+</html>
